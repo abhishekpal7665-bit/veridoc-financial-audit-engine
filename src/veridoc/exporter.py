@@ -51,9 +51,19 @@ def export_audit_workbook(result: AuditBatchResult, output_path: Path) -> Path:
     ws_sum.title = "Executive_Summary"
     _style_header(ws_sum, ["Metric", "Value", "Notes"])
 
-    ws_sum.append(["Total Invoices Processed", len(result.invoices), "All PDFs parsed via Pydantic v2"])
-    ws_sum.append(["Verified Invoices", len(result.verified_invoice_ids), "Passed 100% of math & tax rules"])
-    ws_sum.append(["Quarantined Invoices", len(result.quarantined_invoice_ids), "Blocked from payout pending review"])
+    ws_sum.append(
+        ["Total Invoices Processed", len(result.invoices), "All PDFs parsed via Pydantic v2"]
+    )
+    ws_sum.append(
+        ["Verified Invoices", len(result.verified_invoice_ids), "Passed 100% of math & tax rules"]
+    )
+    ws_sum.append(
+        [
+            "Quarantined Invoices",
+            len(result.quarantined_invoice_ids),
+            "Blocked from payout pending review",
+        ]
+    )
     ws_sum.append(
         [
             "Total Verified Spend",
